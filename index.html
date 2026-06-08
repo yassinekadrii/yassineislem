@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Botnet Detection Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 IoT Botnet Detection System</h1>
+            <p>Real-time Sensor Monitoring | Smart Farm Security</p>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Flame Status</h3>
+                <div class="stat-value" id="flameValue">--</div>
+                <div class="stat-unit">Detected</div>
+            </div>
+            <div class="stat-card">
+                <h3>Motion Status</h3>
+                <div class="stat-value" id="motionValue">--</div>
+                <div class="stat-unit">Detected</div>
+            </div>
+            <div class="stat-card">
+                <h3>Distance</h3>
+                <div class="stat-value" id="distanceValue">--</div>
+                <div class="stat-unit">cm</div>
+            </div>
+            <div class="stat-card">
+                <h3>Camera Feed</h3>
+                <img id="cameraImage" src="" alt="Camera feed" style="width: 100%; border-radius: 10px; margin-top: 10px;">
+                <div class="stat-unit">Latest captured image</div>
+            </div>
+        </div>
+
+        <!-- Alerts Section -->
+        <div class="alerts-section">
+            <h2>🚨 Active Alerts</h2>
+            <div id="alertsList" class="alerts-list"></div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>Distance Over Time (cm)</h3>
+                <canvas id="distanceChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Sensor Events Timeline</h3>
+                <canvas id="eventsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Readings Table -->
+        <div class="readings-section">
+            <h2>📊 Recent Sensor Readings</h2>
+            <div class="table-container">
+                <table id="readingsTable">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Flame</th>
+                            <th>Motion</th>
+                            <th>Distance</th>
+                            <th>Attack</th>
+                        </tr>
+                    </thead>
+                    <tbody id="readingsBody">
+                        <tr>
+                            <td colspan="5">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="status-section">
+            <div class="status-indicator" id="mqttStatus">
+                <span class="status-dot"></span> MQTT: Connecting...
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
